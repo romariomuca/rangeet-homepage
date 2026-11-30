@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy samples · Rangeet</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7F5EF; --ink:#14193A; --muted:#5E6380; --faint:#A3A5B5; --line:#E2DED2; --soft:#F1EFE8;
+    --green:#7BC043; --orange:#F28B3C; --teal:#2BB8C2; --violet:#9C82DD; --magenta:#B8388F;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#000;overflow:hidden}
+  body{font-family:Geist,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+
+  /* viewer */
+  .viewer{position:fixed;inset:0;display:flex}
+  .rail{width:188px;flex:0 0 188px;background:#0E0E0E;overflow-y:auto;padding:12px 10px 40px 0;scrollbar-width:thin}
+  .thumb{display:flex;gap:8px;align-items:flex-start;margin:0 0 12px;cursor:pointer}
+  .thumb .n{width:22px;text-align:right;font:500 12px 'Geist Mono',monospace;color:#8a8a8a;padding-top:4px}
+  .thumb .box{width:144px;height:81px;overflow:hidden;border-radius:4px;outline:2px solid transparent;position:relative;background:var(--bg)}
+  .thumb.active .box{outline-color:var(--orange)}
+  .thumb.active .n{color:#fff}
+  .thumb .box > .slide{position:absolute;left:0;top:0;transform:scale(.075);transform-origin:0 0;pointer-events:none}
+  .stage{flex:1;position:relative;overflow:hidden}
+  .stage .frame{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+  .stage .slide{position:absolute;inset:0;display:none}
+  .stage .slide.on{display:flex}
+  .nav{position:absolute;right:18px;bottom:16px;display:flex;gap:8px;z-index:5}
+  .nav button{all:unset;cursor:pointer;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font:500 16px 'Geist Mono',monospace}
+  .nav button:hover{background:rgba(255,255,255,.22)}
+  @media (max-width:800px){ .rail{display:none} }
+
+  /* slide base */
+  .slide{width:1920px;height:1080px;background:var(--bg);color:var(--ink);display:flex}
+  .side{width:340px;flex:0 0 340px;padding:72px 40px 64px 80px;display:flex;flex-direction:column;justify-content:space-between;border-right:1.5px solid var(--line)}
+  .side .top{display:flex;flex-direction:column;gap:56px}
+  .side img{width:150px;display:block}
+  .side .menu{display:flex;flex-direction:column;gap:16px}
+  .side .menu div{display:flex;align-items:center;gap:14px;font-size:22px;color:var(--faint)}
+  .side .menu div.cur{color:var(--ink);font-weight:600}
+  .side .menu svg{width:14px;height:14px;flex:0 0 14px}
+  .side .foot{font:400 18px/1.5 'Geist Mono',monospace;color:var(--muted)}
+  .main{flex:1;min-width:0;padding:72px 96px 64px;display:flex;flex-direction:column;position:relative}
+  .pno{display:flex;justify-content:space-between;font:400 18px 'Geist Mono',monospace;color:var(--muted);margin-bottom:44px}
+  h1{font-size:96px;line-height:1;font-weight:500;letter-spacing:-.035em;margin:0}
+  h2{font-size:72px;line-height:1.02;font-weight:500;letter-spacing:-.03em;margin:0}
+  .lead{font-size:28px;line-height:1.45;color:var(--muted);margin:20px 0 0;max-width:1100px}
+  .mono{font:400 18px 'Geist Mono',monospace;color:var(--muted)}
+  .stroke{display:block;width:36px;height:12px}
+
+  /* principles */
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 56px;margin-top:auto}
+  .pr{display:flex;flex-direction:column;gap:10px}
+  .pr .t{font-size:26px;font-weight:600;line-height:1.15;display:flex;gap:12px;align-items:baseline}
+  .pr .t span{font:500 18px 'Geist Mono',monospace;color:var(--muted)}
+  .pr .d{font-size:19px;line-height:1.45;color:var(--muted)}
+
+  /* answers */
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:auto}
+  .qa{border-top:1.5px solid var(--line);padding-top:22px;display:flex;flex-direction:column;gap:10px}
+  .qa .q{font:400 18px 'Geist Mono',monospace;color:var(--muted)}
+  .qa .a{font-size:34px;font-weight:600;line-height:1.1}
+  .qa .d{font-size:21px;line-height:1.45;color:var(--muted)}
+
+  /* before/after */
+  .ba{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;margin-top:auto}
+  .card{border-radius:20px;padding:32px 36px;display:flex;flex-direction:column;gap:14px}
+  .card.now{background:var(--soft);color:var(--muted)}
+  .card.new{background:#fff;box-shadow:0 1px 0 var(--line)}
+  .card .lab{font:500 15px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:10px}
+  .card.new .lab{color:var(--orange)}
+  .card.now p{font-size:22px;line-height:1.45;margin:0}
+  .card.now .caps{font-size:20px;letter-spacing:.04em}
+  .card.new .h{font-size:44px;line-height:1.08;font-weight:500;letter-spacing:-.02em;margin:0}
+  .card.new p{font-size:23px;line-height:1.45;margin:0}
+  .card.new .sub{font-size:22px;font-weight:600;margin:6px 0 -6px}
+  .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+  .btn{font-size:19px;font-weight:600;padding:12px 22px;border-radius:999px;background:var(--ink);color:#fff}
+  .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+  .why{margin-top:26px;display:flex;gap:18px;font-size:22px;line-height:1.45;color:var(--ink);max-width:1300px}
+  .why b{font:500 16px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--magenta);padding-top:5px;flex:0 0 auto}
+  .tag{font:500 16px 'Geist Mono',monospace;color:var(--muted);margin-top:22px}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;margin-top:auto}
+  th{font:500 15px 'Geist Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:left;padding:0 0 14px}
+  td{padding:15px 0;border-top:1.5px solid var(--line);font-size:21px;line-height:1.35;vertical-align:top}
+  td.o{color:var(--muted);font-size:18px;letter-spacing:.03em;padding-right:48px;width:36%}
+  td.r b{font-weight:600}
+  td.r{color:var(--ink)}
+
+  /* cover */
+  .cover .left{width:900px;flex:0 0 900px;padding:110px 120px 100px;display:flex;flex-direction:column}
+  .cover .left img{width:200px}
+  .cover .right{flex:1;background-size:cover;background-position:center}
+  .meta{display:flex;gap:96px;border-top:1.5px solid var(--line);padding-top:30px;margin-top:auto}
+  .meta div{display:flex;flex-direction:column;gap:10px}
+  .meta b{font-size:34px;font-weight:600}
+
+  .pic{border-radius:20px;background-size:cover;background-position:center}
+  ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+  ul.clean li{display:flex;gap:16px;font-size:22px;line-height:1.4}
+  ul.clean li svg{width:12px;height:12px;flex:0 0 12px;margin-top:9px}
+  a{color:var(--ink)} a:hover{color:var(--magenta)}
+</style>
+</head>
+<body>
+<div class="viewer">
+  <div class="rail" id="rail"></div>
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+
+<!-- 1 COVER -->
+<section class="slide cover" data-group="Introduction" data-plain>
+  <div class="left">
+    <img src="/assets/copy/logo.png" alt="Rangeet">
+    <div style="margin-top:auto">
+      <div class="mono" style="margin-bottom:28px">Copy samples · Content and copywriting</div>
+      <h1>Words as joyful as your classrooms</h1>
+      <p class="lead">A few rewrites of today’s rangeet.com, and how I write. For Team Rangeet, from Romario.</p>
+    </div>
+    <div class="meta" style="margin-top:96px">
+      <div><span class="mono">Pages rewritten</span><b>6 sections</b></div>
+      <div><span class="mono">Status</span><b>First drafts</b></div>
+    </div>
+  </div>
+  <div class="right" style="background-image:url('/assets/copy/desk.jpg')"></div>
+</section>
+
+<!-- 2 ABOUT THESE DRAFTS -->
+<section class="slide" data-group="Introduction">
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 620px;gap:88px;flex:1;min-height:0">
+    <div style="display:flex;flex-direction:column">
+      <h2>About these drafts</h2>
+      <p class="lead">You asked for examples of my copywriting. The best example is one written for you.</p>
+      <ul class="clean" style="margin-top:auto">
+        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#7BC043"/></svg><span>Every rewrite is based on what rangeet.com says today. I didn’t add facts or numbers of my own.</span></li>
+        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#2BB8C2"/></svg><span>Each one shows what the site says now, my version, and why.</span></li>
+        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#F28B3C"/></svg><span>They are drafts. On the project, your comms team shapes every line, so it sounds like Rangeet, not like me.</span></li>
+      </ul>
+    </div>
+    <div class="pic" style="background-image:url('/assets/copy/whale.jpg')"></div>
+  </div>
+</section>
+
+<!-- 3 PRINCIPLES -->
+<section class="slide" data-group="How I write">
+  <h2>How I write web copy</h2>
+  <p class="lead">Nine rules, from usability research and from teams that write for huge, mixed audiences, like GOV.UK.</p>
+  <div class="grid3">
+    <div class="pr"><svg class="stroke" data-c="#7BC043"></svg><div class="t"><span>01</span>Lead with the point</div><div class="d">The key word comes first in every heading, link and paragraph. Many visitors read nothing else.</div></div>
+    <div class="pr"><svg class="stroke" data-c="#2BB8C2"></svg><div class="t"><span>02</span>One idea per sentence</div><div class="d">15 to 20 words on average, never more than 25. Short sentences are understood far better.</div></div>
+    <div class="pr"><svg class="stroke" data-c="#F28B3C"></svg><div class="t"><span>03</span>Plain words, global readers</div><div class="d">Most readers use English as a second language, and the site will be translated. No idioms, every term explained.</div></div>
+    <div class="pr"><svg class="stroke" data-c="#9C82DD"></svg><div class="t"><span>04</span>Show, don’t claim</div><div class="d">A number, a name or a result instead of “impactful” or “innovative”. Funders want evidence.</div></div>
+    <div class="pr"><svg class="stroke" data-c="#B8388F"></svg><div class="t"><span>05</span>Write for scanning</div><div class="d">Clear headings, short paragraphs, lists. A government officer gets the message in 30 seconds.</div></div>
+    <div class="pr"><svg class="stroke" data-c="#7BC043"></svg><div class="t"><span>06</span>Sentence case</div><div class="d">All-caps headings are slower to read and can confuse screen readers. Capitals stay for short labels.</div></div>
+    <div class="pr"><svg class="stroke" data-c="#2BB8C2"></svg><div class="t"><span>07</span>Links say what happens</div><div class="d">“Read more” tells nobody anything. “Read Deepak’s story” or “Get the app” does.</div></div>
+    <div class="pr"><svg class="stroke" data-c="#F28B3C"></svg><div class="t"><span>08</span>A number, then a person</div><div class="d">Statistics show the scale. One short story shows what it means for a child or a teacher.</div></div>
+    <div class="pr"><svg class="stroke" data-c="#9C82DD"></svg><div class="t"><span>09</span>Your voice, not mine</div><div class="d">Warm, hopeful, precise. More formal for governments, lighter for teachers. I draft, your team owns the voice.</div></div>
+  </div>
+</section>
+
+<!-- 4 ANSWERS -->
+<section class="slide" data-group="How I write">
+  <h2>Content and copywriting</h2>
+  <p class="lead">Your four questions, answered in one place.</p>
+  <div class="grid2">
+    <div class="qa"><div class="q">Is copywriting included?</div><div class="a">Yes, in the fixed price.</div><div class="d">A review of all existing content, plus new copy where needed: page text, headings, SEO titles, meta descriptions and calls to action.</div></div>
+    <div class="qa"><div class="q">Is the copywriter dedicated?</div><div class="a">Yes: me.</div><div class="d">The same person designs, writes and builds, so text and layout are made together. I work directly with your brand and comms team, in Rangeet’s voice.</div></div>
+    <div class="qa"><div class="q">How many revision rounds?</div><div class="a">2 rounds per stage.</div><div class="d">One consolidated list of notes from your team per round. Extra rounds are quoted before any work starts.</div></div>
+    <div class="qa"><div class="q">Who uploads and formats?</div><div class="a">I do.</div><div class="d">All final content goes into the CMS formatted, with images, alt text and SEO fields filled in. Your team reviews and approves.</div></div>
+  </div>
+</section>
+
+<!-- 5 HERO A -->
+<section class="slide" data-group="Rewrites">
+  <h2>Homepage hero</h2>
+  <p class="lead">Option A · warm, for schools and teachers.</p>
+  <div class="ba">
+    <div class="card now"><div class="lab">Now</div><p>One 32-word sentence on who Rangeet is and who it works with, then three more paragraphs.</p><p class="caps">Button: WATCH NOW</p></div>
+    <div class="card new"><div class="lab">Rewrite</div><p class="h">Joyful lessons that help every child thrive</p><p>Stories, games and art that build empathy, confidence and care for the planet. For children aged 6 to 16, in government and private schools.</p><div class="btns"><span class="btn">Watch a Rangeet class</span><span class="btn ghost">Bring Rangeet to your schools</span></div></div>
+  </div>
+  <div class="why"><b>Why</b><span>The heading says what children get, not what Rangeet is. Who it’s for moves into one short line, and the buttons name the two things a visitor can do next.</span></div>
+</section>
+
+<!-- 6 HERO B -->
+<section class="slide" data-group="Rewrites">
+  <h2>Homepage hero</h2>
+  <p class="lead">Option B · scale first, for governments and funders.</p>
+  <div class="ba">
+    <div class="card now"><div class="lab">Now</div><p>The impact numbers sit far down the page, after the curriculum and the apps.</p></div>
+    <div class="card new"><div class="lab">Rewrite</div><p class="h">850,000 children. 25,000 teachers. One joyful curriculum.</p><p>Rangeet helps governments and schools teach social, emotional and ecological skills through play. It runs on a single phone, even offline.</p><div class="btns"><span class="btn">See our impact</span><span class="btn ghost">Talk to our team</span></div></div>
+  </div>
+  <div class="why"><b>Why</b><span>A government officer decides in seconds whether a programme can work at scale. The two strongest numbers do that job before anything else.</span></div>
+</section>
+
+<!-- 7 PROBLEM -->
+<section class="slide" data-group="Rewrites">
+  <h2>The problem</h2>
+  <p class="lead">The strongest fact on the page, moved to the top.</p>
+  <div class="ba">
+    <div class="card now"><div class="lab">Now</div><p class="caps">THE PROBLEM RANGEET SOLVES</p><p class="caps">INEQUITIES AND VARIABILITY IN LEARNING LEAD TO LOST POTENTIAL AND OPPORTUNITIES.</p><p>Followed by four short paragraphs.</p></div>
+    <div class="card new"><div class="lab">Rewrite</div><p class="h">800 million children may grow up without the skills to thrive</p><p>That’s the risk by 2030. Teachers do their best with little support, and education technology often leaves out the human side of learning: how children feel, get along and act.</p><p>Rangeet was built to fill that gap.</p></div>
+  </div>
+  <div class="why"><b>Why</b><span>The 800 million figure was hidden in the third paragraph. Now it’s the heading, and “inequities and variability” becomes something anyone can picture.</span></div>
+</section>
+
+<!-- 8 DIFFERENT -->
+<section class="slide" data-group="Rewrites">
+  <h2>What makes Rangeet different</h2>
+  <p class="lead">Today “What makes Rangeet innovative”, with seven headings in capitals.</p>
+  <table>
+    <tr><th>Now</th><th>Rewrite · heading and one line</th></tr>
+    <tr><td class="o">UNIQUE EDUCATIONAL APPROACH</td><td class="r"><b>Grounded in learning science.</b> Stories, play and the arts reach every kind of learner.</td></tr>
+    <tr><td class="o">SCALABLE, AFFORDABLE AND ACCESSIBLE</td><td class="r"><b>One phone is enough.</b> A teacher needs a single phone or tablet, and lessons work offline.</td></tr>
+    <tr><td class="o">HUMAN-CENTRIC DESIGN, INFORMED BY RESEARCH</td><td class="r"><b>Designed with teachers.</b> Built with teachers around the world, and adapted to local needs.</td></tr>
+    <tr><td class="o">UNIVERSAL APPEAL</td><td class="r"><b>Made for every culture.</b> Teachers bring their own experiences, culture and context.</td></tr>
+    <tr><td class="o">MEASURABLE IMPACT</td><td class="r"><b>Results you can see.</b> Built-in tools track progress and feedback in real time.</td></tr>
+    <tr><td class="o">UPSKILLS FACILITATORS</td><td class="r"><b>Teachers grow too.</b> Facilitators build their own social-emotional skills as they teach.</td></tr>
+    <tr><td class="o">COMMUNITY-LED</td><td class="r"><b>Change that starts locally.</b> Children and teachers take on real problems where they live.</td></tr>
+  </table>
+</section>
+
+<!-- 9 IMPACT -->
+<section class="slide" data-group="Rewrites">
+  <h2>Impact, with a person</h2>
+  <p class="lead">Shorter labels for the numbers, and a headline for each story.</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:auto">
+    <table style="margin-top:0">
+      <tr><th>Now</th><th>Rewrite</th></tr>
+      <tr><td class="o" style="width:48%">850,000+ unique students enriched so far in the public school system</td><td class="r"><b>850,000+</b> children reached in government schools</td></tr>
+      <tr><td class="o" style="width:48%">40% improvement in baseline versus endline scores</td><td class="r"><b>40%</b> higher scores by the end of the programme*</td></tr>
+      <tr><td class="o" style="width:48%">100% of facilitators reported improved pedagogical skills</td><td class="r"><b>100%</b> of facilitators say their teaching improved</td></tr>
+      <tr><td colspan="2" style="font-size:17px;color:var(--muted)">* I’d add what was measured, where and when, with a link to the study. Funders look for this first.</td></tr>
+    </table>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <div class="card now"><div class="lab">Now</div><p>“Nimmoo didi’s 6th graders in Rajasthan convinced their community to build a tube well”</p><p class="caps">Button: Read More</p></div>
+      <div class="card new"><div class="lab">Rewrite</div><p class="h" style="font-size:38px">A class in Rajasthan got their village a tube well</p><p>Nimmoo didi’s 6th graders convinced their community to build one. Here’s how they did it.</p><div class="btns"><span class="btn">Read the full story</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 PLATFORM -->
+<section class="slide" data-group="Rewrites">
+  <h2>How Rangeet works</h2>
+  <p class="lead">The platform introduction, split into the questions visitors actually ask.</p>
+  <div class="ba">
+    <div class="card now"><div class="lab">Now</div><p>“Rangeet is a digital platform that brings Social Emotional &amp; Ecological Knowledge (SEEK)© learning to life…”</p><p>One 31-word sentence with the full acronym and a long clause after it.</p></div>
+    <div class="card new"><div class="lab">Rewrite</div>
+      <p class="sub">In the classroom</p><p>Teachers run lessons from the mobile app, step by step. It works offline and collects data as they teach.</p>
+      <p class="sub">Behind the scenes</p><p>Schools and partners use the web app to create lessons, run assessments and track results.</p>
+      <p class="sub">What is SEEK?</p><p>Social, Emotional and Ecological Knowledge: Rangeet’s curriculum of 11 modules, 140+ lessons and 1,000+ activities.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 BUTTONS + FIXES -->
+<section class="slide" data-group="Rewrites">
+  <h2>Buttons, links and small fixes</h2>
+  <p class="lead">Small words that decide whether people click.</p>
+  <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:72px;margin-top:auto">
+    <table style="margin-top:0">
+      <tr><th>Now</th><th>Rewrite</th></tr>
+      <tr><td class="o">WATCH NOW</td><td class="r">Watch how Rangeet works</td></tr>
+      <tr><td class="o">Read More (7 times on one page)</td><td class="r">Read Deepak’s story · Read the Brookings report</td></tr>
+      <tr><td class="o">DOWNLOAD APP</td><td class="r">Get the app for Android or iOS</td></tr>
+      <tr><td class="o">CONTACT US</td><td class="r">Talk to our team · Bring Rangeet to your schools</td></tr>
+    </table>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="mono">Worth fixing anyway</div>
+      <ul class="clean">
+        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>“Sustainability Development Goals” should be “Sustainable”.</span></li>
+        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>SEEK appears with both © and ™.</span></li>
+        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>The FAQ lists “Bengali” and “Bangla” as two languages.</span></li>
+        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>“Any language” on the platform page, five in the FAQ.</span></li>
+        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>The footer copyright still says 2023.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 12 NEXT -->
+<section class="slide" data-group="Next steps">
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 640px;gap:88px;flex:1;min-height:0">
+    <div style="display:flex;flex-direction:column">
+      <h2>How copy fits the project</h2>
+      <p class="lead">Same rhythm as the design, so it never slows the launch down.</p>
+      <div class="grid2" style="gap:34px 48px">
+        <div class="qa"><div class="q">01 · Discovery</div><div class="a" style="font-size:28px">Content review</div><div class="d">Every page and post listed: keep, rewrite or remove.</div></div>
+        <div class="qa"><div class="q">02 · Voice</div><div class="a" style="font-size:28px">One-page voice guide</div><div class="d">Agreed with your comms team after the first call.</div></div>
+        <div class="qa"><div class="q">03 · Design</div><div class="a" style="font-size:28px">Copy inside the design</div><div class="d">You review text and layout together, so fewer rounds.</div></div>
+        <div class="qa"><div class="q">04 · Launch</div><div class="a" style="font-size:28px">Hindi and Marathi last</div><div class="d">Translated from the approved English, reviewed once.</div></div>
+      </div>
+    </div>
+    <div class="pic" style="background-image:url('/assets/copy/classroom.jpg')"></div>
+  </div>
+</section>
+
+<!-- 13 SOURCES -->
+<section class="slide" data-group="Next steps">
+  <h2>Happy to rewrite any page</h2>
+  <p class="lead">Let’s agree the voice on a 30-minute call and start. romario.muca@gmail.com</p>
+  <div style="margin-top:auto">
+    <div class="mono" style="margin-bottom:18px">Sources behind the nine rules</div>
+    <ul class="clean" style="gap:10px">
+      <li><span><a href="https://www.nngroup.com/articles/concise-scannable-and-objective-how-to-write-for-the-web/" target="_blank" rel="noopener">Nielsen Norman Group · Concise, scannable and objective: how to write for the web</a></span></li>
+      <li><span><a href="https://www.nngroup.com/articles/better-link-labels/" target="_blank" rel="noopener">Nielsen Norman Group · Better link labels</a></span></li>
+      <li><span><a href="https://www.gov.uk/guidance/content-design/writing-for-gov-uk" target="_blank" rel="noopener">GOV.UK · Writing for GOV.UK</a></span></li>
+      <li><span><a href="https://insidegovuk.blog.gov.uk/2014/08/04/sentence-length-why-25-words-is-our-limit/" target="_blank" rel="noopener">GOV.UK · Sentence length: why 25 words is our limit</a></span></li>
+      <li><span><a href="https://stylemanual.gov.au/about-style-manual/government-writing-handbook/editors-tips/headings" target="_blank" rel="noopener">Australian Government Style Manual · Headings</a></span></li>
+      <li><span><a href="https://styleguide.mailchimp.com/voice-and-tone/" target="_blank" rel="noopener">Mailchimp Content Style Guide · Voice and tone</a></span></li>
+      <li><span><a href="https://smashingmagazine.com/2025/07/why-non-native-content-designers-improve-global-ux/" target="_blank" rel="noopener">Smashing Magazine · Writing for non-native English readers</a></span></li>
+      <li><span><a href="https://uit.stanford.edu/accessibility/learn-about/typography/all-caps" target="_blank" rel="noopener">Stanford University IT · All caps and accessibility</a></span></li>
+      <li><span><a href="https://numiko.com/insights/how-to-convey-impact-with-your-website" target="_blank" rel="noopener">Numiko · How to convey impact with your website</a></span></li>
+    </ul>
+  </div>
+</section>
+
+    </div>
+    <div class="nav"><button id="prev" aria-label="Previous slide">←</button><button id="next" aria-label="Next slide">→</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  const GROUPS = ['Introduction','How I write','Rewrites','Next steps'];
+  const COLORS = ['#7BC043','#2BB8C2','#F28B3C','#9C82DD'];
+  const DOT = 'M38.9,20.0 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20.0,36.8 L15.8,38.2 L12.3,36.0 L8.4,34.6 L6.8,30.6 L4.0,27.7 L4.6,23.5 L3.8,20.0 L5.2,16.6 L5.5,13.0 L5.7,8.6 L9.4,6.8 L12.0,3.4 L15.8,1.6 L20.0,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z';
+  const STROKE = 'M8.6,9.3 L10,5.1 L20,7.1 L30,6.2 L40,8.7 L50,10.1 L60,8.1 L70,5.6 L80,7.9 L90,5 L100,5 L110,7.7 L120,8.5 L130,6.1 L140,6.4 L150,6.3 L160,6.4 L170,2.7 L180,4.2 L190,6.4 L200,4.7 L210,8.1 L220,7.3 L230,4.3 L240,8.7 L250,6.9 L260,7.4 L270,6.6 L280,6.3 L290,10 L300,5.8 L310,7.8 L320,6.6 L330,7.2 L340,4.8 L350,4.3 L360,5.5 L370,7.8 L380,5.2 L390,2.9 L398,8.8 L394.1,20 L400,28.8 L396,32 L390,31 L380,30.5 L370,33.1 L360,34.8 L350,34.2 L340,32.4 L330,36.1 L320,32.6 L310,34.8 L300,32.7 L290,32.3 L280,33.9 L270,34 L260,34.1 L250,31.1 L240,33.3 L230,31.3 L220,31.3 L210,31.2 L200,33.9 L190,30.6 L180,33 L170,32.9 L160,35.7 L150,32.8 L140,35.4 L130,37 L120,33 L110,34 L100,34.4 L90,34 L80,32.1 L70,34.7 L60,30.5 L50,32.6 L40,31.1 L30,34.5 L20,32.4 L10,31.7 L7.5,34 L0,24.2 L4.9,20 L0,14.4 Z';
+
+  document.querySelectorAll('svg.stroke').forEach(s => {
+    s.setAttribute('viewBox','0 0 400 40'); s.setAttribute('preserveAspectRatio','none');
+    s.innerHTML = `<path d="${STROKE}" fill="${s.dataset.c}"/>`;
+  });
+
+  const slides = [...document.querySelectorAll('#frame > .slide')];
+  const total = slides.length;
+  slides.forEach((sl, i) => {
+    if (sl.hasAttribute('data-plain')) return;
+    const g = sl.dataset.group;
+    const content = [...sl.childNodes];
+    const menu = GROUPS.map((name, k) => {
+      const cur = name === g;
+      const dot = cur ? `<path d="${DOT}" fill="${COLORS[k]}"/>` : `<path d="${DOT}" fill="none" stroke="#C9C8D2" stroke-width="4"/>`;
+      return `<div class="${cur ? 'cur' : ''}"><svg viewBox="0 0 40 40">${dot}</svg>${name}</div>`;
+    }).join('');
+    sl.innerHTML = `<div class="side"><div class="top"><img src="/assets/copy/logo.png" alt="Rangeet"><div class="menu">${menu}</div></div><div class="foot">Copy samples<br>November 2026</div></div><div class="main"><div class="pno"><span>${g}</span><span>${String(i + 1).padStart(2, '0')}</span></div></div>`;
+    const main = sl.querySelector('.main');
+    content.forEach(n => main.appendChild(n));
+  });
+
+  // thumbnails
+  const rail = document.getElementById('rail');
+  slides.forEach((sl, i) => {
+    const t = document.createElement('div'); t.className = 'thumb';
+    t.innerHTML = `<div class="n">${i + 1}</div><div class="box"></div>`;
+    const c = sl.cloneNode(true); c.classList.remove('on'); c.style.display = 'flex';
+    t.querySelector('.box').appendChild(c);
+    t.onclick = () => go(i);
+    rail.appendChild(t);
+  });
+  const thumbs = [...rail.children];
+
+  let cur = 0;
+  function go(i) {
+    cur = Math.max(0, Math.min(total - 1, i));
+    slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+    thumbs.forEach((t, k) => t.classList.toggle('active', k === cur));
+    thumbs[cur].scrollIntoView({ block: 'nearest' });
+    history.replaceState(null, '', '#' + (cur + 1));
+  }
+  function fit() {
+    const st = document.getElementById('stage'), f = document.getElementById('frame');
+    const s = Math.min(st.clientWidth / 1920, st.clientHeight / 1080);
+    f.style.transform = `scale(${s}) translate(-50%, -50%)`;
+    f.style.transformOrigin = '0 0';
+    f.style.left = '50%'; f.style.top = '50%';
+    f.style.transform = `translate(-50%,-50%) scale(${s})`;
+    f.style.transformOrigin = 'center center';
+  }
+  document.getElementById('prev').onclick = () => go(cur - 1);
+  document.getElementById('next').onclick = () => go(cur + 1);
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+  });
+  let sx = null;
+  addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  addEventListener('resize', fit);
+  fit();
+  go(Math.max(0, (parseInt(location.hash.slice(1), 10) || 1) - 1));
+})();
+</script>
+</body>
+</html>
