@@ -54,11 +54,13 @@
   .stroke{display:block;width:36px;height:12px}
 
   /* principles */
-  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 56px;margin-top:auto}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 56px;margin-top:auto}
   .pr{display:flex;flex-direction:column;gap:10px}
   .pr .t{font-size:26px;font-weight:600;line-height:1.15;display:flex;gap:12px;align-items:baseline}
   .pr .t span{font:500 18px 'Geist Mono',monospace;color:var(--muted)}
-  .pr .d{font-size:19px;line-height:1.45;color:var(--muted)}
+  .pr .d{font-size:18px;line-height:1.45;color:var(--muted)}
+  .pr .qt{font-size:16px;line-height:1.4;color:var(--ink);font-style:italic;border-left:2px solid var(--line);padding-left:12px;margin-top:2px}
+  .pr .qt b{font:500 13px 'Geist Mono',monospace;font-style:normal;color:var(--magenta)}
   sup.src{font:500 13px 'Geist Mono',monospace;color:var(--magenta);margin-left:3px;vertical-align:super}
   ol.srcs{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
   ol.srcs li{counter-increment:s;display:flex;gap:16px;font-size:22px;line-height:1.4}
@@ -127,11 +129,11 @@
     <div style="margin-top:auto">
       <div class="mono" style="margin-bottom:28px">Copy samples · Content and copywriting</div>
       <h1>Words as joyful as your classrooms</h1>
-      <p class="lead">A few rewrites of today’s rangeet.com, and how I write. For Team Rangeet, from Romario.</p>
+      <p class="lead">How I’d start rewriting rangeet.com, before hearing from you, and the rules I follow. From Romario.</p>
     </div>
     <div class="meta" style="margin-top:96px">
-      <div><span class="mono">Rewrites</span><b>7 sections</b></div>
-      <div><span class="mono">Status</span><b>First drafts</b></div>
+      <div><span class="mono">First drafts</span><b>7 sections</b></div>
+      <div><span class="mono">Status</span><b>Open to your edits</b></div>
     </div>
   </div>
   <div class="right" style="background-image:url('https://d8j0ntlcm91z4.cloudfront.net/user_38lzNKtwezdG3Q4Io1nXSXoMQu9/hf_20261130_132005_a2bdb8c5-3f28-45e1-929a-6a7202f1c591.png');position:relative"><div class="credit">Concept illustration, generated in the spirit of your artwork for this proposal only. Not official Rangeet artwork.</div></div>
@@ -142,14 +144,14 @@
   <h2>How I write web copy</h2>
   <p class="lead">Nine rules, from recent usability research, GOV.UK, and how Google and AI answer engines now read websites.</p>
   <div class="grid3">
-    <div class="pr"><svg class="stroke" data-c="#7BC043"></svg><div class="t"><span>01</span>Lead with the point</div><div class="d">The key word and the answer come first. Many visitors, and AI summaries, read nothing else.<sup class="src">[4][6]</sup></div></div>
-    <div class="pr"><svg class="stroke" data-c="#2BB8C2"></svg><div class="t"><span>02</span>One idea per sentence</div><div class="d">15 to 20 words on average, never more than 25. Short sentences are understood far better.<sup class="src">[6]</sup></div></div>
-    <div class="pr"><svg class="stroke" data-c="#F28B3C"></svg><div class="t"><span>03</span>Plain words, global readers</div><div class="d">Most readers use English as a second language, and the site will be translated. No idioms, every term explained.<sup class="src">[5][7]</sup></div></div>
-    <div class="pr"><svg class="stroke" data-c="#9C82DD"></svg><div class="t"><span>04</span>Show, don’t claim</div><div class="d">A number, a name or a source instead of “impactful”. Funders want evidence, and AI search cites it more.<sup class="src">[3]</sup></div></div>
-    <div class="pr"><svg class="stroke" data-c="#B8388F"></svg><div class="t"><span>05</span>Write for scanning</div><div class="d">Clear headings, short paragraphs, lists. A government officer gets the message in 30 seconds.<sup class="src">[4][6]</sup></div></div>
-    <div class="pr"><svg class="stroke" data-c="#7BC043"></svg><div class="t"><span>06</span>SEO and GEO ready</div><div class="d">A clear title and description on every page. Facts stated plainly, so Google and AI tools can quote them. No tricks: no keyword stuffing, no AI-only files.<sup class="src">[1][2][3]</sup></div></div>
-    <div class="pr"><svg class="stroke" data-c="#2BB8C2"></svg><div class="t"><span>07</span>Links say what happens</div><div class="d">“Read more” tells nobody anything. “Read Deepak’s story” or “Get the app” does.<sup class="src">[6]</sup></div></div>
-    <div class="pr"><svg class="stroke" data-c="#F28B3C"></svg><div class="t"><span>08</span>A number, then a person</div><div class="d">Statistics show the scale. One short story shows what it means for a child or a teacher.<sup class="src">[3]</sup></div></div>
+    <div class="pr"><svg class="stroke" data-c="#7BC043"></svg><div class="t"><span>01</span>Lead with the point</div><div class="d">The key word and the answer come first. Many visitors, and AI summaries, read nothing else.</div><div class="qt">“Frontload your content. Put the most important information first.” <b>[6]</b></div></div>
+    <div class="pr"><svg class="stroke" data-c="#2BB8C2"></svg><div class="t"><span>02</span>One idea per sentence</div><div class="d">15 to 20 words on average, never more than 25. Short sentences are easier to follow.</div><div class="qt">“Try to split up sentences that are over 25 words long.” <b>[6]</b></div></div>
+    <div class="pr"><svg class="stroke" data-c="#F28B3C"></svg><div class="t"><span>03</span>Plain words, global readers</div><div class="d">Most readers use English as a second language, and the site will be translated. No idioms, every term explained.</div><div class="qt">“Roughly 75% of English-speaking users are not native speakers” <b>[7]</b></div></div>
+    <div class="pr"><svg class="stroke" data-c="#9C82DD"></svg><div class="t"><span>04</span>Show, don’t claim</div><div class="d">A number, a name or a source instead of “impactful”. Funders want evidence, and AI search cites it more.</div><div class="qt">“including citations, quotations from relevant sources, and statistics can significantly boost source visibility” <b>[3]</b></div></div>
+    <div class="pr"><svg class="stroke" data-c="#B8388F"></svg><div class="t"><span>05</span>Write for scanning</div><div class="d">Clear headings, short paragraphs, lists. A government officer gets the message in 30 seconds.</div><div class="qt">“Users don’t read — they scan.” <b>[4]</b></div></div>
+    <div class="pr"><svg class="stroke" data-c="#7BC043"></svg><div class="t"><span>06</span>SEO and GEO ready</div><div class="d">A clear title and description on every page. Facts stated plainly, so Google and AI tools can quote them. No keyword stuffing, no AI-only files.<sup class="src">[2][5]</sup></div><div class="qt">“You don’t need to write in a specific way just for generative AI search.” <b>[1]</b></div></div>
+    <div class="pr"><svg class="stroke" data-c="#2BB8C2"></svg><div class="t"><span>07</span>Links say what happens</div><div class="d">Specific labels help people decide: “Read Deepak’s story” instead of “Read more”.</div><div class="qt">“make it descriptive and avoid generic text like ‘click here’ or ‘more’” <b>[6]</b></div></div>
+    <div class="pr"><svg class="stroke" data-c="#F28B3C"></svg><div class="t"><span>08</span>A number, then a person</div><div class="d">Statistics show the scale. One short story shows what it means for a child or a facilitator.</div></div>
     <div class="pr"><svg class="stroke" data-c="#9C82DD"></svg><div class="t"><span>09</span>Your voice, not mine</div><div class="d">Warm, hopeful, precise. More formal for governments, lighter for teachers. I draft, your team owns the voice.</div></div>
   </div>
 </section>
@@ -160,7 +162,7 @@
   <p class="lead">Option A · warm, for schools and teachers.</p>
   <div class="ba">
     <div class="card now"><div class="lab">Now</div><p>A 28-word sentence on who Rangeet is and who it partners with, then three long paragraphs.</p><p class="caps">Button: WATCH NOW</p></div>
-    <div class="card new"><div class="lab">Rewrite</div><p class="h">Joyful lessons that help every child thrive</p><p>Stories, games and art that build empathy, confidence and care for the planet. For children aged 6 to 16, in government and private schools.</p><div class="btns"><span class="btn">Watch a Rangeet class</span><span class="btn ghost">Bring Rangeet to your schools</span></div></div>
+    <div class="card new"><div class="lab">First draft</div><p class="h">Joyful lessons that help every child thrive</p><p>Stories, games and art that build empathy, confidence and care for the planet. For children aged 6 to 16, in government and private schools.</p><div class="btns"><span class="btn">Watch a Rangeet class</span><span class="btn ghost">Bring Rangeet to your schools</span></div></div>
   </div>
   <div class="why"><b>Why</b><span>The heading says what children get, not what Rangeet is. Who it’s for moves into one short line, and the buttons name the two things a visitor can do next.</span></div>
 </section>
@@ -171,7 +173,7 @@
   <p class="lead">Option B · scale first, for governments and funders.</p>
   <div class="ba">
     <div class="card now"><div class="lab">Now</div><p>The impact numbers sit far down the page, after the curriculum and the apps.</p></div>
-    <div class="card new"><div class="lab">Rewrite</div><p class="h">850,000 children. 25,000 facilitators. One joyful curriculum.</p><p>Rangeet helps governments and schools teach social, emotional and ecological skills through play. It runs on a single phone, even offline.</p><div class="btns"><span class="btn">See our impact</span><span class="btn ghost">Talk to our team</span></div></div>
+    <div class="card new"><div class="lab">First draft</div><p class="h">850,000 children. 25,000 facilitators. One joyful curriculum.</p><p>Rangeet helps governments and schools teach social, emotional and ecological skills through play. It runs on a single phone, even offline.</p><div class="btns"><span class="btn">See our impact</span><span class="btn ghost">Talk to our team</span></div></div>
   </div>
   <div class="why"><b>Why</b><span>A government officer decides in seconds whether a programme can work at scale. The two strongest numbers do that job before anything else.</span></div>
 </section>
@@ -182,9 +184,9 @@
   <p class="lead">The strongest fact on the page, moved to the top.</p>
   <div class="ba">
     <div class="card now"><div class="lab">Now</div><p class="caps">THE PROBLEM RANGEET SOLVES</p><p class="caps">INEQUITIES AND VARIABILITY IN LEARNING LEAD TO LOST POTENTIAL AND OPPORTUNITIES.</p><p>Followed by four long paragraphs.</p></div>
-    <div class="card new"><div class="lab">Rewrite</div><p class="h">800 million children may grow up without the skills to thrive</p><p>That’s the risk by 2030. Teachers do their best with little support, and education technology often leaves out the human side of learning: how children feel, get along and act.</p><p>Rangeet was built to fill that gap.</p></div>
+    <div class="card new"><div class="lab">First draft</div><p class="h">800 million children may grow up without the skills to thrive</p><p>That’s the risk by 2030. Teachers do their best with little support, while education technology often overlooks the human heart of learning.</p><p>Rangeet was built to fill that gap.</p></div>
   </div>
-  <div class="why"><b>Why</b><span>The 800 million figure sat in the body, under an abstract heading in capitals. Now it’s the heading, and “inequities and variability” becomes something anyone can picture.</span></div>
+  <div class="why"><b>Why</b><span>The 800 million figure is your strongest fact, so it moves into the heading. “The human heart of learning” stays as you wrote it: it’s the best line on the page.</span></div>
 </section>
 
 <!-- 8 DIFFERENT -->
@@ -192,7 +194,7 @@
   <h2>What makes Rangeet different</h2>
   <p class="lead">Today “What makes Rangeet innovative”, with seven headings in capitals.</p>
   <table>
-    <tr><th>Now</th><th>Rewrite · heading and one line</th></tr>
+    <tr><th>Now</th><th>First draft · heading and one line</th></tr>
     <tr><td class="o">UNIQUE EDUCATIONAL APPROACH</td><td class="r"><b>Grounded in learning science.</b> Stories, play and the arts reach every kind of learner.</td></tr>
     <tr><td class="o">SCALABLE, AFFORDABLE AND ACCESSIBLE</td><td class="r"><b>One phone is enough.</b> A teacher needs a single phone or tablet, and lessons work offline.</td></tr>
     <tr><td class="o">HUMAN-CENTRIC DESIGN, INFORMED BY RESEARCH</td><td class="r"><b>Designed with teachers.</b> Built with teachers around the world, and adapted to local needs.</td></tr>
@@ -209,7 +211,7 @@
   <p class="lead">Shorter labels for the numbers, and a headline for each story.</p>
   <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;margin-top:auto">
     <table style="margin-top:0">
-      <tr><th>Now</th><th>Rewrite</th></tr>
+      <tr><th>Now</th><th>First draft</th></tr>
       <tr><td class="o" style="width:48%">850,000+ unique students enriched so far in the public school system</td><td class="r"><b>850,000+</b> children reached in government schools</td></tr>
       <tr><td class="o" style="width:48%">40% improvement in baseline versus endline scores</td><td class="r"><b>40%</b> higher scores by the end of the programme*</td></tr>
       <tr><td class="o" style="width:48%">100% of facilitators reported improved pedagogical skills</td><td class="r"><b>100%</b> of facilitators say their teaching improved</td></tr>
@@ -217,7 +219,7 @@
     </table>
     <div style="display:flex;flex-direction:column;gap:20px">
       <div class="card now"><div class="lab">Now</div><p>“Nimmoo didi’s 6th graders in Rajasthan convinced their community to build a tube well”</p><p class="caps">Button: Read More</p></div>
-      <div class="card new"><div class="lab">Rewrite</div><p class="h" style="font-size:38px">A class in Rajasthan got their village a tube well</p><p>Nimmoo didi’s 6th graders convinced their community to build one. Here’s how they did it.</p><div class="btns"><span class="btn">Read the full story</span></div></div>
+      <div class="card new"><div class="lab">First draft</div><p class="h" style="font-size:38px">A class in Rajasthan got their village a tube well</p><p>Nimmoo didi’s 6th graders convinced their community to build one. Here’s how they did it.</p><div class="btns"><span class="btn">Read the full story</span></div></div>
     </div>
   </div>
 </section>
@@ -228,7 +230,7 @@
   <p class="lead">The platform introduction, split into the questions visitors actually ask.</p>
   <div class="ba">
     <div class="card now"><div class="lab">Now</div><p>“Rangeet is a digital platform that brings Social Emotional &amp; Ecological Knowledge (SEEK)© learning to life…”</p><p>One 31-word sentence with the full acronym and a long clause after it.</p></div>
-    <div class="card new"><div class="lab">Rewrite</div>
+    <div class="card new"><div class="lab">First draft</div>
       <p class="sub">In the classroom</p><p>Teachers run lessons from the mobile app, step by step. It works offline and collects data as they teach.</p>
       <p class="sub">Behind the scenes</p><p>Schools and partners use the web app to create lessons, run assessments and track results.</p>
       <p class="sub">What is SEEK?</p><p>Social, Emotional and Ecological Knowledge: Rangeet’s curriculum of 11 modules, 140+ lessons and 1,000+ activities.</p>
@@ -245,7 +247,7 @@
       <p class="caps">Title</p><p>Rangeet - Social Emotional Ecological Knowledge (SEEK)</p>
       <p class="caps">Meta description</p><p>None. The social preview description reads “undefined”.</p>
     </div>
-    <div class="card new"><div class="lab">Rewrite</div>
+    <div class="card new"><div class="lab">First draft</div>
       <p class="sub">Title · 58 characters</p><p>Rangeet · Joyful social-emotional learning for every child</p>
       <p class="sub">Meta description · 150 characters</p><p>Rangeet helps governments and schools teach social, emotional and ecological skills through stories and play. 850,000+ children reached, even offline.</p>
     </div>
@@ -255,22 +257,21 @@
 
 <!-- 11 BUTTONS + FIXES -->
 <section class="slide" data-group="Rewrites">
-  <h2>Buttons, links and small fixes</h2>
+  <h2>Buttons, links and quick wins</h2>
   <p class="lead">Small words that decide whether people click.</p>
   <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:72px;margin-top:auto">
     <table style="margin-top:0">
-      <tr><th>Now</th><th>Rewrite</th></tr>
+      <tr><th>Now</th><th>First draft</th></tr>
       <tr><td class="o">WATCH NOW</td><td class="r">Watch how Rangeet works</td></tr>
       <tr><td class="o">Read More (9 times on the homepage)</td><td class="r">Read Deepak’s story · Read the Brookings report</td></tr>
       <tr><td class="o">DOWNLOAD APP</td><td class="r">Get the app for Android or iOS</td></tr>
       <tr><td class="o">CONTACT US</td><td class="r">Talk to our team · Bring Rangeet to your schools</td></tr>
     </table>
     <div style="display:flex;flex-direction:column;gap:18px">
-      <div class="mono">Worth fixing anyway</div>
+      <div class="mono">Quick wins</div>
       <ul class="clean">
-        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>“Sustainability Development Goals” should be “Sustainable”.</span></li>
+        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>“Sustainability Development Goals” → “Sustainable Development Goals”.</span></li>
         <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>SEEK appears with both © and ™.</span></li>
-        <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>The FAQ lists “Bengali” and “Bangla” as two languages.</span></li>
         <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>“Any language” on the platform page, five in the FAQ.</span></li>
         <li><svg viewBox="0 0 40 40"><path d="M38.9,20 L38.3,24.2 L35.5,27.5 L33.6,30.9 L30.1,32.7 L26.4,33.3 L23.7,36.3 L20,36.8 L15.8,38.2 L12.3,36 L8.4,34.6 L6.8,30.6 L4,27.7 L4.6,23.5 L3.8,20 L5.2,16.6 L5.5,13 L5.7,8.6 L9.4,6.8 L12,3.4 L15.8,1.6 L20,2.1 L23.7,3.9 L26.6,6.3 L29.2,8.4 L32.9,9.7 L35.7,12.4 L36.6,16.2 Z" fill="#B8388F"/></svg><span>The footer copyright still says 2023.</span></li>
       </ul>
@@ -300,14 +301,14 @@
   <h2>Happy to rewrite any page</h2>
   <p class="lead">Let’s agree the voice on a 30-minute call and start. romario.muca@gmail.com</p>
   <div style="margin-top:auto">
-    <div class="mono" style="margin-bottom:18px">Sources · 2024 to 2026, including writing for AI search</div>
+    <div class="mono" style="margin-bottom:18px">Sources · 2024 to 2026 · every quote is verbatim from the linked page</div>
     <ol class="srcs">
       <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">Google Search Central · Optimizing your website for generative AI features (2026)</a></li>
       <li><a href="https://developers.google.com/search/blog/2025/05/succeeding-in-ai-search" target="_blank" rel="noopener">Google Search Central · Top ways to perform well in Google’s AI experiences (2025)</a></li>
       <li><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener">Aggarwal et al. · GEO: Generative Engine Optimization, KDD (2024)</a></li>
       <li><a href="https://www.nngroup.com/articles/genai-write-for-the-web/" target="_blank" rel="noopener">Nielsen Norman Group · Product-specific GenAI needs to write for the web (2025)</a></li>
       <li><a href="https://digital.georgia.gov/node/20626" target="_blank" rel="noopener">Georgia Digital Services · The secret to generative search success (2026)</a></li>
-      <li><a href="https://www.gov.uk/guidance/content-design/writing-for-gov-uk" target="_blank" rel="noopener">GOV.UK · Writing for GOV.UK (updated 2025)</a></li>
+      <li><a href="https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/" target="_blank" rel="noopener">GOV.UK · Writing guidelines, content and publishing guidance (2026)</a></li>
       <li><a href="https://smashingmagazine.com/2025/07/why-non-native-content-designers-improve-global-ux/" target="_blank" rel="noopener">Smashing Magazine · Why non-native content designers improve global UX (2025)</a></li>
     </ol>
   </div>
