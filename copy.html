@@ -59,6 +59,10 @@
   .pr .t{font-size:26px;font-weight:600;line-height:1.15;display:flex;gap:12px;align-items:baseline}
   .pr .t span{font:500 18px 'Geist Mono',monospace;color:var(--muted)}
   .pr .d{font-size:19px;line-height:1.45;color:var(--muted)}
+  sup.src{font:500 13px 'Geist Mono',monospace;color:var(--magenta);margin-left:3px;vertical-align:super}
+  ol.srcs{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:10px}
+  ol.srcs li{counter-increment:s;display:flex;gap:16px;font-size:22px;line-height:1.4}
+  ol.srcs li::before{content:'[' counter(s) ']';font:500 18px 'Geist Mono',monospace;color:var(--magenta);min-width:38px;padding-top:3px}
 
   /* answers */
   .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 64px;margin-top:auto}
@@ -98,6 +102,7 @@
   .cover .left{width:900px;flex:0 0 900px;padding:110px 120px 100px;display:flex;flex-direction:column}
   .cover .left img{width:200px}
   .cover .right{flex:1;background-size:cover;background-position:center}
+  .credit{position:absolute;left:32px;right:32px;bottom:28px;font:400 16px/1.45 'Geist Mono',monospace;color:var(--ink);background:rgba(247,245,239,.92);padding:12px 16px;border-radius:10px}
   .meta{display:flex;gap:96px;border-top:1.5px solid var(--line);padding-top:30px;margin-top:auto}
   .meta div{display:flex;flex-direction:column;gap:10px}
   .meta b{font-size:34px;font-weight:600}
@@ -125,11 +130,11 @@
       <p class="lead">A few rewrites of today’s rangeet.com, and how I write. For Team Rangeet, from Romario.</p>
     </div>
     <div class="meta" style="margin-top:96px">
-      <div><span class="mono">Pages rewritten</span><b>6 sections</b></div>
+      <div><span class="mono">Rewrites</span><b>7 sections</b></div>
       <div><span class="mono">Status</span><b>First drafts</b></div>
     </div>
   </div>
-  <div class="right" style="background-image:url('https://d8j0ntlcm91z4.cloudfront.net/user_38lzNKtwezdG3Q4Io1nXSXoMQu9/hf_20261130_132005_a2bdb8c5-3f28-45e1-929a-6a7202f1c591.png')"></div>
+  <div class="right" style="background-image:url('https://d8j0ntlcm91z4.cloudfront.net/user_38lzNKtwezdG3Q4Io1nXSXoMQu9/hf_20261130_132005_a2bdb8c5-3f28-45e1-929a-6a7202f1c591.png');position:relative"><div class="credit">Concept illustration, generated in the spirit of your artwork for this proposal only. Not official Rangeet artwork.</div></div>
 </section>
 
 <!-- 3 PRINCIPLES -->
@@ -137,27 +142,15 @@
   <h2>How I write web copy</h2>
   <p class="lead">Nine rules, from recent usability research, GOV.UK, and how Google and AI answer engines now read websites.</p>
   <div class="grid3">
-    <div class="pr"><svg class="stroke" data-c="#7BC043"></svg><div class="t"><span>01</span>Lead with the point</div><div class="d">The key word and the answer come first. Many visitors, and AI summaries, read nothing else.</div></div>
-    <div class="pr"><svg class="stroke" data-c="#2BB8C2"></svg><div class="t"><span>02</span>One idea per sentence</div><div class="d">15 to 20 words on average, never more than 25. Short sentences are understood far better.</div></div>
-    <div class="pr"><svg class="stroke" data-c="#F28B3C"></svg><div class="t"><span>03</span>Plain words, global readers</div><div class="d">Most readers use English as a second language, and the site will be translated. No idioms, every term explained.</div></div>
-    <div class="pr"><svg class="stroke" data-c="#9C82DD"></svg><div class="t"><span>04</span>Show, don’t claim</div><div class="d">A number, a name or a source instead of “impactful”. Funders want evidence, and AI search cites it more.</div></div>
-    <div class="pr"><svg class="stroke" data-c="#B8388F"></svg><div class="t"><span>05</span>Write for scanning</div><div class="d">Clear headings, short paragraphs, lists. A government officer gets the message in 30 seconds.</div></div>
-    <div class="pr"><svg class="stroke" data-c="#7BC043"></svg><div class="t"><span>06</span>Sentence case</div><div class="d">All-caps headings are slower to read and can confuse screen readers. Capitals stay for short labels.</div></div>
-    <div class="pr"><svg class="stroke" data-c="#2BB8C2"></svg><div class="t"><span>07</span>Links say what happens</div><div class="d">“Read more” tells nobody anything. “Read Deepak’s story” or “Get the app” does.</div></div>
-    <div class="pr"><svg class="stroke" data-c="#F28B3C"></svg><div class="t"><span>08</span>A number, then a person</div><div class="d">Statistics show the scale. One short story shows what it means for a child or a teacher.</div></div>
+    <div class="pr"><svg class="stroke" data-c="#7BC043"></svg><div class="t"><span>01</span>Lead with the point</div><div class="d">The key word and the answer come first. Many visitors, and AI summaries, read nothing else.<sup class="src">[4][6]</sup></div></div>
+    <div class="pr"><svg class="stroke" data-c="#2BB8C2"></svg><div class="t"><span>02</span>One idea per sentence</div><div class="d">15 to 20 words on average, never more than 25. Short sentences are understood far better.<sup class="src">[6]</sup></div></div>
+    <div class="pr"><svg class="stroke" data-c="#F28B3C"></svg><div class="t"><span>03</span>Plain words, global readers</div><div class="d">Most readers use English as a second language, and the site will be translated. No idioms, every term explained.<sup class="src">[5][7]</sup></div></div>
+    <div class="pr"><svg class="stroke" data-c="#9C82DD"></svg><div class="t"><span>04</span>Show, don’t claim</div><div class="d">A number, a name or a source instead of “impactful”. Funders want evidence, and AI search cites it more.<sup class="src">[3]</sup></div></div>
+    <div class="pr"><svg class="stroke" data-c="#B8388F"></svg><div class="t"><span>05</span>Write for scanning</div><div class="d">Clear headings, short paragraphs, lists. A government officer gets the message in 30 seconds.<sup class="src">[4][6]</sup></div></div>
+    <div class="pr"><svg class="stroke" data-c="#7BC043"></svg><div class="t"><span>06</span>SEO and GEO ready</div><div class="d">A clear title and description on every page. Facts stated plainly, so Google and AI tools can quote them. No tricks: no keyword stuffing, no AI-only files.<sup class="src">[1][2][3]</sup></div></div>
+    <div class="pr"><svg class="stroke" data-c="#2BB8C2"></svg><div class="t"><span>07</span>Links say what happens</div><div class="d">“Read more” tells nobody anything. “Read Deepak’s story” or “Get the app” does.<sup class="src">[6]</sup></div></div>
+    <div class="pr"><svg class="stroke" data-c="#F28B3C"></svg><div class="t"><span>08</span>A number, then a person</div><div class="d">Statistics show the scale. One short story shows what it means for a child or a teacher.<sup class="src">[3]</sup></div></div>
     <div class="pr"><svg class="stroke" data-c="#9C82DD"></svg><div class="t"><span>09</span>Your voice, not mine</div><div class="d">Warm, hopeful, precise. More formal for governments, lighter for teachers. I draft, your team owns the voice.</div></div>
-  </div>
-</section>
-
-<!-- 4 ANSWERS -->
-<section class="slide" data-group="How I write">
-  <h2>Content and copywriting</h2>
-  <p class="lead">Your four questions, answered in one place.</p>
-  <div class="grid2">
-    <div class="qa"><div class="q">Is copywriting included?</div><div class="a">Yes, in the fixed price.</div><div class="d">A review of all existing content, plus new copy where needed: page text, headings, SEO titles, meta descriptions and calls to action.</div></div>
-    <div class="qa"><div class="q">Is the copywriter dedicated?</div><div class="a">Yes: me.</div><div class="d">The same person designs, writes and builds, so text and layout are made together. I work directly with your brand and comms team, in Rangeet’s voice.</div></div>
-    <div class="qa"><div class="q">How many revision rounds?</div><div class="a">2 rounds per stage.</div><div class="d">One consolidated list of notes from your team per round. Extra rounds are quoted before any work starts.</div></div>
-    <div class="qa"><div class="q">Who uploads and formats?</div><div class="a">I do.</div><div class="d">All final content goes into the CMS formatted, with images, alt text and SEO fields filled in. Your team reviews and approves.</div></div>
   </div>
 </section>
 
@@ -178,7 +171,7 @@
   <p class="lead">Option B · scale first, for governments and funders.</p>
   <div class="ba">
     <div class="card now"><div class="lab">Now</div><p>The impact numbers sit far down the page, after the curriculum and the apps.</p></div>
-    <div class="card new"><div class="lab">Rewrite</div><p class="h">850,000 children. 25,000 teachers. One joyful curriculum.</p><p>Rangeet helps governments and schools teach social, emotional and ecological skills through play. It runs on a single phone, even offline.</p><div class="btns"><span class="btn">See our impact</span><span class="btn ghost">Talk to our team</span></div></div>
+    <div class="card new"><div class="lab">Rewrite</div><p class="h">850,000 children. 25,000 facilitators. One joyful curriculum.</p><p>Rangeet helps governments and schools teach social, emotional and ecological skills through play. It runs on a single phone, even offline.</p><div class="btns"><span class="btn">See our impact</span><span class="btn ghost">Talk to our team</span></div></div>
   </div>
   <div class="why"><b>Why</b><span>A government officer decides in seconds whether a programme can work at scale. The two strongest numbers do that job before anything else.</span></div>
 </section>
@@ -243,6 +236,23 @@
   </div>
 </section>
 
+<!-- SEO -->
+<section class="slide" data-group="Rewrites">
+  <h2>Page title and description</h2>
+  <p class="lead">What Google, AI tools and social shares show before anyone opens the site.</p>
+  <div class="ba">
+    <div class="card now"><div class="lab">Now</div>
+      <p class="caps">Title</p><p>Rangeet - Social Emotional Ecological Knowledge (SEEK)</p>
+      <p class="caps">Meta description</p><p>None. The social preview description reads “undefined”.</p>
+    </div>
+    <div class="card new"><div class="lab">Rewrite</div>
+      <p class="sub">Title · 58 characters</p><p>Rangeet · Joyful social-emotional learning for every child</p>
+      <p class="sub">Meta description · 150 characters</p><p>Rangeet helps governments and schools teach social, emotional and ecological skills through stories and play. 850,000+ children reached, even offline.</p>
+    </div>
+  </div>
+  <div class="why"><b>Why</b><span>The title leads with what people search for, not the acronym. The description gives Google and AI tools a plain, quotable summary with a real number, and fixes the “undefined” preview on shared links.</span></div>
+</section>
+
 <!-- 11 BUTTONS + FIXES -->
 <section class="slide" data-group="Rewrites">
   <h2>Buttons, links and small fixes</h2>
@@ -290,16 +300,16 @@
   <h2>Happy to rewrite any page</h2>
   <p class="lead">Let’s agree the voice on a 30-minute call and start. romario.muca@gmail.com</p>
   <div style="margin-top:auto">
-    <div class="mono" style="margin-bottom:18px">Sources behind the nine rules · 2024 to 2026, including writing for AI search</div>
-    <ul class="clean" style="gap:10px">
-      <li><span><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">Google Search Central · Optimizing your website for generative AI features (2026)</a></span></li>
-      <li><span><a href="https://developers.google.com/search/blog/2025/05/succeeding-in-ai-search" target="_blank" rel="noopener">Google Search Central · Top ways to perform well in Google’s AI experiences (2025)</a></span></li>
-      <li><span><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener">Aggarwal et al. · GEO: Generative Engine Optimization, KDD (2024)</a></span></li>
-      <li><span><a href="https://www.nngroup.com/articles/genai-write-for-the-web/" target="_blank" rel="noopener">Nielsen Norman Group · Product-specific GenAI needs to write for the web (2025)</a></span></li>
-      <li><span><a href="https://digital.georgia.gov/node/20626" target="_blank" rel="noopener">Georgia Digital Services · The secret to generative search success (2026)</a></span></li>
-      <li><span><a href="https://www.gov.uk/guidance/content-design/writing-for-gov-uk" target="_blank" rel="noopener">GOV.UK · Writing for GOV.UK (updated 2025)</a></span></li>
-      <li><span><a href="https://smashingmagazine.com/2025/07/why-non-native-content-designers-improve-global-ux/" target="_blank" rel="noopener">Smashing Magazine · Why non-native content designers improve global UX (2025)</a></span></li>
-    </ul>
+    <div class="mono" style="margin-bottom:18px">Sources · 2024 to 2026, including writing for AI search</div>
+    <ol class="srcs">
+      <li><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide" target="_blank" rel="noopener">Google Search Central · Optimizing your website for generative AI features (2026)</a></li>
+      <li><a href="https://developers.google.com/search/blog/2025/05/succeeding-in-ai-search" target="_blank" rel="noopener">Google Search Central · Top ways to perform well in Google’s AI experiences (2025)</a></li>
+      <li><a href="https://arxiv.org/abs/2311.09735" target="_blank" rel="noopener">Aggarwal et al. · GEO: Generative Engine Optimization, KDD (2024)</a></li>
+      <li><a href="https://www.nngroup.com/articles/genai-write-for-the-web/" target="_blank" rel="noopener">Nielsen Norman Group · Product-specific GenAI needs to write for the web (2025)</a></li>
+      <li><a href="https://digital.georgia.gov/node/20626" target="_blank" rel="noopener">Georgia Digital Services · The secret to generative search success (2026)</a></li>
+      <li><a href="https://www.gov.uk/guidance/content-design/writing-for-gov-uk" target="_blank" rel="noopener">GOV.UK · Writing for GOV.UK (updated 2025)</a></li>
+      <li><a href="https://smashingmagazine.com/2025/07/why-non-native-content-designers-improve-global-ux/" target="_blank" rel="noopener">Smashing Magazine · Why non-native content designers improve global UX (2025)</a></li>
+    </ol>
   </div>
 </section>
 
@@ -331,7 +341,7 @@
       const dot = cur ? `<path d="${DOT}" fill="${COLORS[k]}"/>` : `<path d="${DOT}" fill="none" stroke="#C9C8D2" stroke-width="4"/>`;
       return `<div class="${cur ? 'cur' : ''}"><svg viewBox="0 0 40 40">${dot}</svg>${name}</div>`;
     }).join('');
-    sl.innerHTML = `<div class="side"><div class="top"><img src="/assets/copy/logo.png" alt="Rangeet"><div class="menu">${menu}</div></div><div class="foot">Copy samples<br>November 2026</div></div><div class="main"><div class="pno"><span>${g}</span><span>${String(i + 1).padStart(2, '0')}</span></div></div>`;
+    sl.innerHTML = `<div class="side"><div class="top"><img src="/assets/copy/logo.png" alt="Rangeet"><div class="menu">${menu}</div></div><div class="foot">Copy samples<br>December 2026</div></div><div class="main"><div class="pno"><span>${g}</span><span>${String(i + 1).padStart(2, '0')}</span></div></div>`;
     const main = sl.querySelector('.main');
     content.forEach(n => main.appendChild(n));
   });
